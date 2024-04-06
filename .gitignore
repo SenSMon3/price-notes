@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.py[co]
+.env
+.DS_Store
+Thumbs.db
+*.sqlite*
+*.db*
+*.html
+!report.html
+local/
