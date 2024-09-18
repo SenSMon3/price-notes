@@ -25,3 +25,15 @@ def threshold(spec):
     if not name or not sep or not math.isfinite(value) or value <= 0:
         raise argparse.ArgumentTypeError("提醒价请写成 商品名=正数")
     return name, value
+
+
+def save_report(path, page):
+    # A failed write should leave the user's last good report intact.
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(page)
+        os.replace(name, path)
+    finally:
+        Path(name).unlink(missing_ok=True)
