@@ -37,3 +37,35 @@ def save_report(path, page):
         os.replace(name, path)
     finally:
         Path(name).unlink(missing_ok=True)
+
+
+def read(path):
+    path = Path(path)
+    if path.suffix.lower() == ".json":
+        df = pd.DataFrame(json.loads(path.read_text("utf-8-sig")))
+    else:
+        df = pd.read_csv(path, encoding="utf-8-sig", dtype=str)
+    columns = ["date", "item", "price"]
+    if not set(columns) <= set(df):
+        raise ValueError("需要 date, item, price 三列")
+    data = df[columns].copy()
+    data["date"] = pd.to_datetime(
+        data.date, errors="coerce", format="%Y-%m-%d"
+    ).dt.strftime("%Y-%m-%d")
+    data["item"] = (
+        data.item.astype("string")
+        .str.normalize("NFKC")
+        .str.split()
+        .str.join(" ")
+        .str.strip()
+    )
+    data["price"] = pd.to_numeric(data.price, errors="coerce")
+    valid = data.dropna()
+    valid = valid[(valid.item != "") & (valid.price > 0) & (valid.price < float("inf"))]
+    clean = valid.drop_duplicates(["date", "item"], keep="last")
+    print(
+        f"输入 {len(data)} 行 | 无效 {len(data) - len(valid)} | 重复 {len(valid) - len(clean)} | 有效 {len(clean)}"
+    )
+    if clean.empty:
+        raise ValueError("没有可用报价")
+    return clean
