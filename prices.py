@@ -69,3 +69,19 @@ def read(path):
     if clean.empty:
         raise ValueError("没有可用报价")
     return clean
+
+
+def load(db, files):
+    with db:
+        db.execute(
+            "CREATE TABLE IF NOT EXISTS quotes(day TEXT,item TEXT,price REAL,PRIMARY KEY(day,item))"
+        )
+        for p in files:
+            rows = read(p)
+            db.executemany(
+                "INSERT OR REPLACE INTO quotes VALUES(?,?,?)",
+                rows.itertuples(index=False, name=None),
+            )
+    return pd.read_sql(
+        "SELECT * FROM quotes ORDER BY item,day", db, parse_dates=["day"]
+    )
