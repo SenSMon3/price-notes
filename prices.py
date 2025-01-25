@@ -85,3 +85,31 @@ def load(db, files):
     return pd.read_sql(
         "SELECT * FROM quotes ORDER BY item,day", db, parse_dates=["day"]
     )
+
+
+def summarize(df, limits):
+    result = []
+    for item, g in df.groupby("item"):
+        p = g.set_index("day").price
+        now = p.index[-1]
+        v = float(p.iloc[-1])
+
+        def diff(days):
+            before = p.get(now - pd.Timedelta(days=days))
+            return None if before is None else round((v / float(before) - 1) * 100, 2)
+
+        data = dict(
+            item=item,
+            x=p.index.strftime("%Y-%m-%d").tolist(),
+            y=p.tolist(),
+            ma=p.rolling("7D").mean().round(3).tolist(),
+            last=v,
+            week=diff(7),
+            month=diff(30),
+            low=float(p.min()),
+            high=float(p.max()),
+            threshold=limits.get(item),
+        )
+        data["alert"] = item in limits and v <= limits[item]
+        result.append(data)
+    return result
