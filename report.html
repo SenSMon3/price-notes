@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Notes · 本地报价</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#17293c;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:26px}header,.line,.brand,.tools,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}header{border-bottom:1px solid #d9dfe6;padding-bottom:16px}.brand{font-size:22px;font-weight:700;letter-spacing:-.6px}.logo{background:#155a50;border-radius:9px;width:34px;height:34px;display:grid;place-items:center}
+small,.sub{color:#607187;font-size:13px}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:-.5px}h2{font-size:17px}.intro{margin:21px 0 15px}.tag{color:#875514;background:#ffefd4;border-radius:6px;padding:6px 10px}
+section,.card{background:white;border:1px solid #dfe4eb;border-radius:13px}section{padding:20px 23px;margin-top:14px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.card{padding:14px 18px;text-align:left}.card b{font-size:26px;display:block;line-height:1.4}
+button{font:inherit;cursor:pointer;color:inherit;border:none;background:none;border-radius:6px;padding:6px 11px}button:hover{background:#edf3f5}button[aria-pressed=true]{background:#153f42;color:white}
+.card[aria-pressed=true]{color:#134941;background:#f4fffc;border-color:#218372;box-shadow:inset 0 0 0 1px #218372}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.pos{color:#007960}.neg{color:#bf4d37}#plot{height:304px}nav{gap:3px;background:#f2f5f7;padding:3px;border-radius:8px}label{cursor:pointer}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}th,td{padding:9px 8px;border-bottom:1px solid #edf0f3}th{color:#6d7e8c;font-weight:500;font-size:13px}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}footer{margin:12px 0;color:#68768d;font-size:12px}
+@media(max-width:660px){main{padding:12px}.tiles{grid-template-columns:1fr 1fr;gap:6px}.card{padding:9px}.card b{font-size:21px}section{padding:12px}h1{font-size:22px}.tools{gap:5px}#plot{height:270px}}
+</style>
+<script>PLOTLY_LIB</script>
+<main><header><div class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 17L9 10L13 14L21 5" stroke="#aff0d3" stroke-width="2.5" fill="none"/></svg></span>Price Notes</div><small>SOURCE_TAG</small></header>
+<div class="line intro"><div><h1>报价概览</h1><p class="sub" id="period"></p></div><div class="tag" id="alert"></div></div>
+<div class="tiles" id="tiles"></div>
+<section><div class="line"><h2 id="title">价格走势</h2><div class="tools"><label><input type="checkbox" id="avg"> 7 日均线</label><nav id="ranges"></nav></div></div><div id="plot"></div></section>
+<section><h2>历史区间</h2><div class="scroll"><table><thead><tr><th>物品</th><th>最新日期</th><th>最新价</th><th>7 日变化</th><th>30 日变化</th><th>最低</th><th>最高</th><th>提醒价 ≤</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>选中卡片查看单品，再点一次恢复对比。涨跌幅按各自最新报价与对应自然日比较，缺报显示为 —。提醒仅在本次生成报告时计算。</footer></main>
+<script>
+const items=QUOTE_DATA, $=id=>document.getElementById(id);
+const colors=['#127c6a','#4a68ca','#d77835','#9056ac'],cash=x=>x==null?'—':x.toFixed(2),pct=x=>x==null?'—':(x>0?'+':'')+x.toFixed(2)+'%';
+const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const change=x=>'<span class="'+(x==null?'':x<0?'neg':'pos')+'">'+pct(x)+'</span>';
+let active=-1,days=0;
+let dates=items.flatMap(v=>v.x).sort();$('period').textContent=dates[0]+'  —  '+dates.at(-1)+'    ·    '+items.length+' 件物品    ·    '+dates.length+' 条报价';
+const alarms=items.filter(v=>v.alert);$('alert').textContent=alarms.length?'低价提醒  ·  '+alarms.map(v=>v.item+' '+cash(v.last)).join(' / '):'暂无触发的提醒';
+items.forEach((v,i)=>{
+ const dot='<i class="dot" style="background:'+colors[i%4]+'"></i>'+esc(v.item);
+ let b=document.createElement('button'); b.className='card';b.innerHTML=dot+'<b>'+cash(v.last)+'</b><small>近 7 日　'+change(v.week)+'</small>';
+ b.onclick=()=>{active=active===i?-1:i;draw()};$('tiles').append(b);
+ $('rows').insertAdjacentHTML('beforeend','<tr>'+[dot,v.x.at(-1),cash(v.last),change(v.week),change(v.month),cash(v.low),cash(v.high),cash(v.threshold)].map(x=>'<td>'+x+'</td>').join('')+'</tr>')
+});
+[7,30,0].forEach(n=>{let b=document.createElement('button');b.textContent=n?n+' 天':'全部';b.dataset.n=n;b.onclick=()=>{days=n;draw()};$('ranges').append(b)});
+function draw(){
+ [...$('tiles').children].forEach((b,i)=>b.setAttribute('aria-pressed',active===i));
+ [...$('ranges').children].forEach(b=>b.setAttribute('aria-pressed',days===Number(b.dataset.n)));
+ let traces=[];$('title').textContent=active<0?'价格走势':items[active].item;
+ let end=active<0?dates.at(-1):items[active].x.at(-1);
+ items.forEach((v,i)=>{
+ if(active>=0&&active!==i)return;
+ const start=days?Date.parse(end)-(days-1)*86400000:-Infinity;
+ const j=v.x.findIndex(x=>Date.parse(x)>=start);if(j<0)return;
+ const line={color:colors[i%4],width:2.6};
+ const t={x:v.x.slice(j),y:v.y.slice(j),name:esc(v.item),mode:j===v.x.length-1?'markers':'lines',line,hovertemplate:'%{y:.2f}<extra>'+esc(v.item)+'</extra>'};
+ traces.push(t);if($('avg').checked)traces.push({...t,y:v.ma.slice(j),line:{...line,width:1.5,dash:'dot'},hovertemplate:'%{y:.2f}<extra>7 日均价</extra>'});
+ });
+ Plotly.react('plot',traces,{showlegend:false,hovermode:'x unified',margin:{l:46,r:20,t:22,b:32},font:{color:'#65758a',family:'Segoe UI, Microsoft YaHei'},xaxis:{type:'date',tickformat:'%m/%d',showgrid:false,nticks:innerWidth<650?5:10},yaxis:{gridcolor:'#e7edf1',zeroline:false,nticks:7}}, {responsive:true,displayModeBar:false});
+}
+$('avg').onchange=draw;draw();
+</script></html>

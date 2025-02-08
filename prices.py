@@ -113,3 +113,15 @@ def summarize(df, limits):
         data["alert"] = item in limits and v <= limits[item]
         result.append(data)
     return result
+
+
+def make_page(items, sample):
+    raw = json.dumps(items, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c")
+    template = TEMPLATE.read_text("utf8")
+    return (
+        template.replace(
+            "SOURCE_TAG", "虚构样例  /  离线数据" if sample else "本地数据  /  离线报告"
+        )
+        .replace("PLOTLY_LIB", get_plotlyjs())
+        .replace("QUOTE_DATA", raw)
+    )
