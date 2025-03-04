@@ -17,3 +17,22 @@ def test_real_pipeline():
     ]
     assert result[0]["week"] == -1.16 and result[0]["month"] == -11.16
     db.close()
+
+
+def test_json(tmp_path):
+    p = tmp_path / "one.json"
+    p.write_text(
+        json.dumps(
+            [
+                {"item": "  塔   A ", "price": 12, "date": "2026-02-01"},
+                {"item": "塔 A", "price": 9, "date": "2026-02-01"},
+            ]
+        )
+    )
+    db = sqlite3.connect(":memory:")
+    df = load(db, [p])
+    db.close()
+    row = summarize(df, {})[0]
+    assert row["week"] is None and row["last"] == 9 and row["item"] == "塔 A"
+    row["item"] = '</script><script>alert("x")</script>'
+    assert row["item"] not in make_page([row], False)
