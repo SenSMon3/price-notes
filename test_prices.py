@@ -36,3 +36,11 @@ def test_json(tmp_path):
     assert row["week"] is None and row["last"] == 9 and row["item"] == "塔 A"
     row["item"] = '</script><script>alert("x")</script>'
     assert row["item"] not in make_page([row], False)
+
+
+def test_bad_data(tmp_path):
+    p = tmp_path / "bad.csv"
+    for data in ("date,item,price\n2026-02-30,hi,0", "date,bad\n123,1"):
+        p.write_text(data)
+        with pytest.raises(ValueError):
+            read(p)
