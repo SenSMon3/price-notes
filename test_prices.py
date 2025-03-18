@@ -44,3 +44,15 @@ def test_bad_data(tmp_path):
         p.write_text(data)
         with pytest.raises(ValueError):
             read(p)
+
+
+def test_template_is_not_an_output(monkeypatch):
+    import prices, sys
+
+    before = prices.TEMPLATE.read_bytes()
+    monkeypatch.setattr(
+        sys, "argv", ["prices.py", "--sample", "--out", str(prices.TEMPLATE)]
+    )
+    with pytest.raises(SystemExit):
+        prices.main()
+    assert prices.TEMPLATE.read_bytes() == before
