@@ -56,3 +56,13 @@ def test_template_is_not_an_output(monkeypatch):
     with pytest.raises(SystemExit):
         prices.main()
     assert prices.TEMPLATE.read_bytes() == before
+
+
+def test_invalid_thresholds():
+    import argparse
+    from prices import threshold
+
+    for bad in ["=1", "a=zero", "b=nan", "c=inf", "d=-2"]:
+        with pytest.raises(argparse.ArgumentTypeError):
+            threshold(bad)
+    assert threshold("  船  Ｂ =10.5") == ("船 B", 10.5)
