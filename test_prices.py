@@ -66,3 +66,18 @@ def test_invalid_thresholds():
         with pytest.raises(argparse.ArgumentTypeError):
             threshold(bad)
     assert threshold("  船  Ｂ =10.5") == ("船 B", 10.5)
+
+
+def test_write_failure_preserves_previous_page(monkeypatch, tmp_path):
+    import prices
+
+    target = tmp_path / "last.html"
+    target.write_text("keep")
+
+    def fail(*args):
+        raise PermissionError("file locked")
+
+    monkeypatch.setattr(prices.os, "replace", fail)
+    with pytest.raises(PermissionError):
+        prices.save_report(target, "new")
+    assert target.read_text() == "keep" and list(tmp_path.iterdir()) == [target]
