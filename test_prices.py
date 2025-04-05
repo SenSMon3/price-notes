@@ -81,3 +81,15 @@ def test_write_failure_preserves_previous_page(monkeypatch, tmp_path):
     with pytest.raises(PermissionError):
         prices.save_report(target, "new")
     assert target.read_text() == "keep" and list(tmp_path.iterdir()) == [target]
+
+
+def test_bad_second_file_rolls_back_the_import(tmp_path):
+    good = tmp_path / "first.csv"
+    bad = tmp_path / "second.csv"
+    good.write_text("item,date,price\nitem,2000-01-01,12\n", encoding="utf-8")
+    bad.write_text("unexpected\n0\n", encoding="utf-8")
+    db = sqlite3.connect(":memory:")
+    with pytest.raises(ValueError):
+        load(db, [good, bad])
+    assert not db.execute("select * from quotes").fetchall()
+    db.close()
