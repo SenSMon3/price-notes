@@ -21,3 +21,12 @@ def label(raw: str) -> str:
     if not value or not value.isprintable():
         raise ValueError("item")
     return value
+
+
+def day(raw: str) -> date:
+    if isinstance(raw, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", raw.strip()):
+        try:
+            return date.fromisoformat(raw.strip())
+        except ValueError:
+            pass
+    raise ValueError("date")
