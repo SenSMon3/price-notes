@@ -39,3 +39,8 @@ def amount(raw: object) -> Decimal:
         if number > 0:
             return number
     raise ValueError("price")
+
+
+def display(number: Decimal) -> str:
+    value = format(number, "f")
+    return value.rstrip("0").rstrip(".") if "." in value else value
