@@ -30,3 +30,12 @@ def day(raw: str) -> date:
         except ValueError:
             pass
     raise ValueError("date")
+
+
+def amount(raw: object) -> Decimal:
+    value = str(raw).strip()
+    if re.fullmatch(r"[0-9]{1,15}(?:\.[0-9]{1,6})?", value):
+        number = Decimal(value)
+        if number > 0:
+            return number
+    raise ValueError("price")
