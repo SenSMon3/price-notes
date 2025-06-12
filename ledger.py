@@ -44,3 +44,13 @@ def amount(raw: object) -> Decimal:
 def display(number: Decimal) -> str:
     value = format(number, "f")
     return value.rstrip("0").rstrip(".") if "." in value else value
+
+
+def csv_rows(path: Path):
+    with path.open("r", encoding="utf-8-sig", newline="") as stream:
+        rows = csv.DictReader(stream, strict=True)
+        names = rows.fieldnames or []
+        if len(names) != len(set(names)) or not {"item", "date", "price"}.issubset(names):
+            raise ValueError("CSV 表头缺列或有重名")
+        for row in rows:
+            yield rows.line_num, row
