@@ -66,3 +66,9 @@ def records(path: Path):
     if not isinstance(data, list):
         raise ValueError("JSON 顶层应为数组")
     yield from enumerate(data, 1)
+
+
+def extract(row: object) -> tuple[tuple[str, date], Decimal]:
+    if not isinstance(row, dict) or None in row:
+        raise ValueError("row")
+    return (label(row.get("item")), day(row.get("date"))), amount(row.get("price"))
