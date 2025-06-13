@@ -54,3 +54,15 @@ def csv_rows(path: Path):
             raise ValueError("CSV 表头缺列或有重名")
         for row in rows:
             yield rows.line_num, row
+
+
+def records(path: Path):
+    if path.suffix.lower() == ".csv":
+        yield from csv_rows(path)
+        return
+    if path.suffix.lower() != ".json":
+        raise ValueError("只接受 CSV 或 JSON")
+    data = json.loads(path.read_text("utf-8-sig"), parse_float=Decimal)
+    if not isinstance(data, list):
+        raise ValueError("JSON 顶层应为数组")
+    yield from enumerate(data, 1)
