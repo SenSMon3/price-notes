@@ -72,3 +72,21 @@ def extract(row: object) -> tuple[tuple[str, date], Decimal]:
     if not isinstance(row, dict) or None in row:
         raise ValueError("row")
     return (label(row.get("item")), day(row.get("date"))), amount(row.get("price"))
+
+
+@dataclass
+class Ledger:
+    quotes: dict[tuple[str, date], Decimal] = field(default_factory=dict)
+    lines: dict[tuple[str, date], int] = field(default_factory=dict)
+    issues: list[dict] = field(default_factory=list)
+
+    def accept(self, n: int, row: object) -> None:
+        try:
+            key, price = extract(row)
+        except ValueError as err:
+            self.issues.append({"record": n, "kind": str(err)})
+            return
+        if key in self.quotes:
+            kind = "duplicate" if price == self.quotes[key] else "conflict"
+            self.issues.append({"record": n, "previous": self.lines[key], "kind": kind})
+        self.quotes[key], self.lines[key] = price, n
