@@ -90,3 +90,10 @@ class Ledger:
             kind = "duplicate" if price == self.quotes[key] else "conflict"
             self.issues.append({"record": n, "previous": self.lines[key], "kind": kind})
         self.quotes[key], self.lines[key] = price, n
+
+
+def load(path: Path) -> Ledger:
+    ledger = Ledger()
+    for n, row in records(path):
+        ledger.accept(n, row)
+    return ledger
