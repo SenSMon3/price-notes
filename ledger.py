@@ -104,3 +104,16 @@ def series(ledger: Ledger) -> dict[str, list[tuple[date, Decimal]]]:
     for (item, when), value in sorted(ledger.quotes.items()):
         groups[item].append((when, value))
     return dict(groups)
+
+
+def gaps(entries: list[tuple[date, Decimal]]) -> list[dict]:
+    result = []
+    for (left, _), (right, _) in zip(entries, entries[1:]):
+        count = (right - left).days - 1
+        if count > 0:
+            result.append({
+                "first": str(left + timedelta(days=1)),
+                "last": str(right - timedelta(days=1)),
+                "days": count,
+            })
+    return result
