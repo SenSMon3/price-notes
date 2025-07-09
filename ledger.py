@@ -97,3 +97,10 @@ def load(path: Path) -> Ledger:
     for n, row in records(path):
         ledger.accept(n, row)
     return ledger
+
+
+def series(ledger: Ledger) -> dict[str, list[tuple[date, Decimal]]]:
+    groups = defaultdict(list)
+    for (item, when), value in sorted(ledger.quotes.items()):
+        groups[item].append((when, value))
+    return dict(groups)
