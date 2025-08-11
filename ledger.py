@@ -117,3 +117,21 @@ def gaps(entries: list[tuple[date, Decimal]]) -> list[dict]:
                 "days": count,
             })
     return result
+
+
+def audit(ledger: Ledger) -> dict:
+    items = []
+    for item, values in series(ledger).items():
+        items.append({
+            "item": item,
+            "rows": len(values),
+            "from": str(values[0][0]),
+            "to": str(values[-1][0]),
+            "gaps": gaps(values),
+        })
+    return {
+        "valid": len(ledger.quotes),
+        "kinds": dict(Counter(i["kind"] for i in ledger.issues)),
+        "issues": ledger.issues,
+        "items": items,
+    }
