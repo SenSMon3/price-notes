@@ -135,3 +135,20 @@ def audit(ledger: Ledger) -> dict:
         "issues": ledger.issues,
         "items": items,
     }
+
+
+def reconcile(before: Ledger, after: Ledger) -> list[dict]:
+    changes = []
+    for key in sorted(before.quotes.keys() | after.quotes.keys()):
+        a, b = before.quotes.get(key), after.quotes.get(key)
+        if a == b:
+            continue
+        kind = "added" if a is None else "removed" if b is None else "changed"
+        changes.append({
+            "item": key[0],
+            "day": str(key[1]),
+            "kind": kind,
+            "before": display(a) if a is not None else None,
+            "after": display(b) if b is not None else None,
+        })
+    return changes
