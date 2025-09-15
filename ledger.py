@@ -152,3 +152,24 @@ def reconcile(before: Ledger, after: Ledger) -> list[dict]:
             "after": display(b) if b is not None else None,
         })
     return changes
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", type=Path)
+    parser.add_argument("--against", type=Path, help="较早的导出")
+    args = parser.parse_args(argv)
+    try:
+        latest = load(args.file)
+        result = audit(latest)
+        if args.against is not None:
+            previous = load(args.against)
+            result["previous_issues"] = len(previous.issues)
+            result["changes"] = reconcile(previous, latest)
+    except (OSError, ValueError, csv.Error) as error:
+        parser.error(str(error))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
