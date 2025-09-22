@@ -1,0 +1,18 @@
+import json
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+
+import ledger as l
+
+
+SAMPLE = Path(__file__).parent / "examples" / "quotes.csv"
+
+
+def test_label():
+    assert l.label("  灯塔　Ａ１１\n 样品 ") == "灯塔 A11 样品"
+    for bad in (" ", "\t", "a\0", None):
+        with pytest.raises(ValueError, match="item"):
+            l.label(bad)
