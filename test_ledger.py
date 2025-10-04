@@ -16,3 +16,10 @@ def test_label():
     for bad in (" ", "\t", "a\0", None):
         with pytest.raises(ValueError, match="item"):
             l.label(bad)
+
+
+def test_day():
+    assert l.day(" 2024-02-29 ") == date(2024, 2, 29)
+    for bad in ("2023-02-29", "20240507", "2024-W02-1", "2024-4-7", "2024-05-01Z"):
+        with pytest.raises(ValueError, match="date"):
+            l.day(bad)
