@@ -32,3 +32,11 @@ def test_amount():
     for bad in (False, "NaN", "Infinity", "-1", 0, "1.9999991", "1e9", "1" * 16):
         with pytest.raises(ValueError, match="price"):
             l.amount(bad)
+
+
+def test_csv_line_numbers(tmp_path):
+    csv = tmp_path / "list.CSV"
+    csv.write_text('item,date,price' + '\n"船\n票",2024-01-01,5\nA,2024-01-02,1,2', "utf-8-sig")
+    data = l.load(csv)
+    assert data.lines == {("船 票", date(2024, 1, 1)): 3}
+    assert data.issues == [{"record": 4, "kind": "row"}]
