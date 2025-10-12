@@ -23,3 +23,12 @@ def test_day():
     for bad in ("2023-02-29", "20240507", "2024-W02-1", "2024-4-7", "2024-05-01Z"):
         with pytest.raises(ValueError, match="date"):
             l.day(bad)
+
+
+def test_amount():
+    assert l.display(l.amount("00040.200000")) == "40.2"
+    assert l.display(l.amount("0.000001")) == "0.000001"
+    assert l.display(l.amount("10")) == "10"
+    for bad in (False, "NaN", "Infinity", "-1", 0, "1.9999991", "1e9", "1" * 16):
+        with pytest.raises(ValueError, match="price"):
+            l.amount(bad)
