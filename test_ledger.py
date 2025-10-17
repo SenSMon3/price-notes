@@ -40,3 +40,13 @@ def test_csv_line_numbers(tmp_path):
     data = l.load(csv)
     assert data.lines == {("船 票", date(2024, 1, 1)): 3}
     assert data.issues == [{"record": 4, "kind": "row"}]
+
+
+def test_headers(tmp_path):
+    csv = tmp_path / "empty.csv"
+    for header in ("", "item,price", "item,date,price,date"):
+        csv.write_text(header, "utf8")
+        with pytest.raises(ValueError, match="表头"):
+            l.load(csv)
+    csv.write_text("item,date,price", "utf8")
+    assert l.audit(l.load(csv))["items"] == []
