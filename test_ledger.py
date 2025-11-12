@@ -67,3 +67,12 @@ def test_wrong_envelope(tmp_path):
         l.load(path)
     with pytest.raises(ValueError, match="CSV"):
         l.load(tmp_path / "x.bin")
+
+
+def test_last_valid_wins():
+    data = l.Ledger()
+    for i, value in enumerate(("2", "2.0", "", "3", None), 1):
+        data.accept(i, {"date": "2024-02-01", "item": "Ａ", "price": value})
+    assert list(data.quotes.values()) == [3]
+    assert [e.get("previous") for e in data.issues] == [1, None, 2, None]
+    assert l.audit(data)["kinds"] == {"duplicate": 1, "conflict": 1, "price": 2}
