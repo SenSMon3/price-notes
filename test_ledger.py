@@ -76,3 +76,12 @@ def test_last_valid_wins():
     assert list(data.quotes.values()) == [3]
     assert [e.get("previous") for e in data.issues] == [1, None, 2, None]
     assert l.audit(data)["kinds"] == {"duplicate": 1, "conflict": 1, "price": 2}
+
+
+def test_missing_days():
+    data = l.Ledger()
+    for i, (item, day) in enumerate([("A", "2024-01-02"), ("B", "2023-12-31"), ("A", "2023-12-30")]):
+        data.accept(i, {"item": item, "date": day, "price": 2})
+    a, b = l.audit(data)["items"]
+    assert a["gaps"] == [{"first": "2023-12-31", "last": "2024-01-01", "days": 2}]
+    assert b["gaps"] == []
