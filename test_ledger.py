@@ -50,3 +50,11 @@ def test_headers(tmp_path):
             l.load(csv)
     csv.write_text("item,date,price", "utf8")
     assert l.audit(l.load(csv))["items"] == []
+
+
+def test_json_precision(tmp_path):
+    path = tmp_path / "values.json"
+    path.write_text('[null,{"item":"A","date":"2022-12-01","price":123456789012345.123456}]', "utf8")
+    data = l.load(path)
+    assert list(data.quotes.values()) == [Decimal("123456789012345.123456")]
+    assert data.issues == [{"record": 1, "kind": "row"}]
