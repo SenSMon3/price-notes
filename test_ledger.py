@@ -58,3 +58,12 @@ def test_json_precision(tmp_path):
     data = l.load(path)
     assert list(data.quotes.values()) == [Decimal("123456789012345.123456")]
     assert data.issues == [{"record": 1, "kind": "row"}]
+
+
+def test_wrong_envelope(tmp_path):
+    path = tmp_path / "values.json"
+    path.write_text('{"quotes": []}', "utf8")
+    with pytest.raises(ValueError, match="数组"):
+        l.load(path)
+    with pytest.raises(ValueError, match="CSV"):
+        l.load(tmp_path / "x.bin")
