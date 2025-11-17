@@ -85,3 +85,10 @@ def test_missing_days():
     a, b = l.audit(data)["items"]
     assert a["gaps"] == [{"first": "2023-12-31", "last": "2024-01-01", "days": 2}]
     assert b["gaps"] == []
+
+
+def test_sample():
+    result = l.audit(l.load(SAMPLE))
+    assert result["valid"] == 240
+    assert [x["record"] for x in result["issues"]] == [242, 243, 244]
+    assert all(not x["gaps"] for x in result["items"])
