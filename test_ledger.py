@@ -92,3 +92,13 @@ def test_sample():
     assert result["valid"] == 240
     assert [x["record"] for x in result["issues"]] == [242, 243, 244]
     assert all(not x["gaps"] for x in result["items"])
+
+
+def test_reconcile():
+    d = date(2023, 5, 6)
+    one = l.Ledger({(c, d): Decimal(v) for c, v in zip("ABC", ("1", "2", "3"))})
+    two = l.Ledger({(c, d): Decimal(v) for c, v in zip("BCD", ("4", "3.0", "2"))})
+    changes = l.reconcile(one, two)
+    assert [x["kind"] for x in changes] == ["removed", "changed", "added"]
+    assert changes[1]["before"] == "2" and changes[1]["after"] == "4"
+    assert [x["kind"] for x in l.reconcile(two, one)] == ["added", "changed", "removed"]
