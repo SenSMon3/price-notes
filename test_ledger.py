@@ -102,3 +102,12 @@ def test_reconcile():
     assert [x["kind"] for x in changes] == ["removed", "changed", "added"]
     assert changes[1]["before"] == "2" and changes[1]["after"] == "4"
     assert [x["kind"] for x in l.reconcile(two, one)] == ["added", "changed", "removed"]
+
+
+def test_compare_cli(tmp_path, capsys):
+    old = tmp_path / "old.csv"
+    old.write_text("date,item,price\n2024-01-01,A,2\n", "utf8")
+    l.main([str(SAMPLE), "--against", str(old)])
+    result = json.loads(capsys.readouterr().out)
+    assert len(result["changes"]) == 241 and result["previous_issues"] == 0
+    assert list(tmp_path.iterdir()) == [old]
