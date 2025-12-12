@@ -28,3 +28,11 @@ def key(d: date, unit: str) -> str:
     if unit == "month":
         return f"{d.year:04d}-{d.month:02d}"
     raise ValueError("只支持 week 和 month")
+
+
+def capacity(d: date, unit: str) -> int:
+    if unit == "week":
+        return 7
+    if unit == "month":
+        return monthrange(d.year, d.month)[1]
+    raise ValueError("未知周期")
