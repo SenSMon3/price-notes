@@ -36,3 +36,15 @@ def capacity(d: date, unit: str) -> int:
     if unit == "month":
         return monthrange(d.year, d.month)[1]
     raise ValueError("未知周期")
+
+
+def quantile(values, q: Decimal) -> Decimal:
+    if not values or not 0 <= q <= 1:
+        raise ValueError("空序列或无效分位点")
+    ordered = sorted(values)
+    index = q * (len(ordered) - 1)
+    low = int(index)
+    fraction = index - low
+    if not fraction:
+        return ordered[low]
+    return ordered[low] + fraction * (ordered[low + 1] - ordered[low])
