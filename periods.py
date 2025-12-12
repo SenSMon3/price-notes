@@ -19,3 +19,12 @@ def clip(entries, start: date | None = None, end: date | None = None):
     if start and end and start > end:
         raise ValueError("开始日期晚于结束日期")
     return [(d, p) for d, p in entries if (not start or d >= start) and (not end or d <= end)]
+
+
+def key(d: date, unit: str) -> str:
+    if unit == "week":
+        year, week, _ = d.isocalendar()
+        return f"{year:04d}-W{week:02d}"
+    if unit == "month":
+        return f"{d.year:04d}-{d.month:02d}"
+    raise ValueError("只支持 week 和 month")
