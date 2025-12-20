@@ -48,3 +48,20 @@ def quantile(values, q: Decimal) -> Decimal:
     if not fraction:
         return ordered[low]
     return ordered[low] + fraction * (ordered[low + 1] - ordered[low])
+
+
+def bucket(entries, unit):
+    first, last = entries[0], entries[-1]
+    values = [p for _, p in entries]
+    return {
+        "period": key(first[0], unit),
+        "days": len(entries),
+        "capacity": capacity(first[0], unit),
+        "first": display(first[1]),
+        "last": display(last[1]),
+        "low": display(min(values)),
+        "q1": display(quantile(values, Decimal("0.25"))),
+        "median": display(median(values)),
+        "q3": display(quantile(values, Decimal("0.75"))),
+        "high": display(max(values)),
+    }
