@@ -65,3 +65,7 @@ def bucket(entries, unit):
         "q3": display(quantile(values, Decimal("0.75"))),
         "high": display(max(values)),
     }
+
+
+def rollup(entries, unit):
+    return [bucket(list(rows), unit) for _, rows in groupby(entries, key=lambda e: key(e[0], unit))]
