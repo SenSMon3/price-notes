@@ -69,3 +69,13 @@ def bucket(entries, unit):
 
 def rollup(entries, unit):
     return [bucket(list(rows), unit) for _, rows in groupby(entries, key=lambda e: key(e[0], unit))]
+
+
+def history(entries, days: int):
+    if not 1 <= days <= 366:
+        raise ValueError("窗口天数应在 1 到 366 之间")
+    start = 0
+    for i, (d, price) in enumerate(entries):
+        while (d - entries[start][0]).days > days:
+            start += 1
+        yield d, price, [v for _, v in entries[start:i]]
