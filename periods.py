@@ -79,3 +79,18 @@ def history(entries, days: int):
         while (d - entries[start][0]).days > days:
             start += 1
         yield d, price, [v for _, v in entries[start:i]]
+
+
+def deviation(price: Decimal, previous: list[Decimal], factor: int):
+    if factor < 1:
+        raise ValueError("倍数应大于零")
+    center = median(previous)
+    mad = median(abs(v - center) for v in previous)
+    if abs(price - center) <= mad * factor:
+        return None
+    return {
+        "value": display(price),
+        "median": display(center),
+        "mad": display(mad),
+        "direction": "up" if price > center else "down",
+    }
