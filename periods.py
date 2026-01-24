@@ -94,3 +94,15 @@ def deviation(price: Decimal, previous: list[Decimal], factor: int):
         "mad": display(mad),
         "direction": "up" if price > center else "down",
     }
+
+
+def jumps(entries, days: int, minimum: int, factor: int = 4):
+    if not 2 <= minimum <= days <= 366 or factor < 1:
+        raise ValueError("需要 2 ≤ 最少样本数 ≤ 窗口天数 ≤ 366，倍数应大于零")
+    found = []
+    for when, value, previous in history(entries, days):
+        if len(previous) >= minimum:
+            info = deviation(value, previous, factor)
+            if info:
+                found.append({"day": str(when), "observations": len(previous), **info})
+    return found
