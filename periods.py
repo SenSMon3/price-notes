@@ -106,3 +106,17 @@ def jumps(entries, days: int, minimum: int, factor: int = 4):
             if info:
                 found.append({"day": str(when), "observations": len(previous), **info})
     return found
+
+
+def plateaus(entries, length: int = 3):
+    if length < 2:
+        raise ValueError("同价天数至少为 2")
+    result = []
+    for _, group in groupby(enumerate(entries), key=lambda x: (x[1][1], x[1][0].toordinal() - x[0])):
+        run = [entry for _, entry in group]
+        if len(run) >= length:
+            result.append({
+                "from": str(run[0][0]), "to": str(run[-1][0]),
+                "days": len(run), "value": display(run[0][1]),
+            })
+    return result
