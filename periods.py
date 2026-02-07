@@ -120,3 +120,18 @@ def plateaus(entries, length: int = 3):
                 "days": len(run), "value": display(run[0][1]),
             })
     return result
+
+
+def report(ledger, unit="week", start=None, end=None, days=7, minimum=4, factor=4):
+    clip([], start, end)
+    jumps([], days, minimum, factor)
+    result = {"issues": len(ledger.issues), "items": {}}
+    for name, rows in series(ledger).items():
+        selected = clip(rows, start, end)
+        if selected:
+            result["items"][name] = {
+                "periods": rollup(selected, unit),
+                "jumps": jumps(selected, days, minimum, factor),
+                "plateaus": plateaus(selected),
+            }
+    return result
