@@ -135,3 +135,24 @@ def report(ledger, unit="week", start=None, end=None, days=7, minimum=4, factor=
                 "plateaus": plateaus(selected),
             }
     return result
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("file", type=Path)
+    p.add_argument("--unit", choices=["week", "month"], default="week")
+    p.add_argument("--start", type=day)
+    p.add_argument("--end", type=day)
+    p.add_argument("--days", type=int, default=7)
+    p.add_argument("--minimum", type=int, default=4)
+    p.add_argument("--factor", type=int, default=4)
+    args = vars(p.parse_args(argv))
+    try:
+        result = report(load(args.pop("file")), **args)
+    except (OSError, ValueError, csv.Error) as error:
+        p.error(str(error))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
