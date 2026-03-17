@@ -1,0 +1,29 @@
+import json
+from datetime import date, timedelta
+from decimal import Decimal as D
+from pathlib import Path
+
+import pytest
+
+import periods as p
+
+
+SAMPLE = Path(__file__).parent / "examples" / "quotes.csv"
+
+
+def rows(*amounts):
+    return [
+        (date(2024, 2, 26) + timedelta(days=i), D(v))
+        for i, v in enumerate(amounts)
+        if v is not None
+    ]
+
+
+def test_clip():
+    values = rows(1, 2, 3)
+    day = values[1][0]
+    assert p.clip(values, day, day) == [values[1]]
+    assert p.clip(values, day) == values[1:]
+    assert p.clip(values, end=day) == values[:2]
+    with pytest.raises(ValueError):
+        p.clip([], values[-1][0], day)
