@@ -27,3 +27,10 @@ def test_clip():
     assert p.clip(values, end=day) == values[:2]
     with pytest.raises(ValueError):
         p.clip([], values[-1][0], day)
+
+
+def test_iso_week():
+    d = date(2021, 1, 1)
+    assert p.key(d, "week") == "2020-W53"
+    assert p.key(d, "month") == "2021-01"
+    assert p.key(date(2021, 1, 4), "week") == "2021-W01"
