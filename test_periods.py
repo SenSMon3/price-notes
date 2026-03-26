@@ -53,3 +53,10 @@ def test_linear_percentile():
         p.quantile([], D(1))
     with pytest.raises(ValueError):
         p.quantile(v, D("1.01"))
+
+
+def test_month():
+    a, b = p.rollup(rows(3, 2, 4, 1, 5), "month")
+    assert (a["first"], a["last"], a["low"], a["high"]) == ("3", "1", "1", "4")
+    assert a["median"] == "2.5"
+    assert (b["days"], b["first"]) == (1, "5")
