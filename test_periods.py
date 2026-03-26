@@ -60,3 +60,9 @@ def test_month():
     assert (a["first"], a["last"], a["low"], a["high"]) == ("3", "1", "1", "4")
     assert a["median"] == "2.5"
     assert (b["days"], b["first"]) == (1, "5")
+
+
+def test_empty_week():
+    values = rows(1, *([None] * 14), 2)
+    assert [x["period"] for x in p.rollup(values, "week")] == ["2024-W09", "2024-W11"]
+    assert p.rollup([], "week") == []
