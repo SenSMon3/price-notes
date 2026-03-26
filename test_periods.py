@@ -34,3 +34,10 @@ def test_iso_week():
     assert p.key(d, "week") == "2020-W53"
     assert p.key(d, "month") == "2021-01"
     assert p.key(date(2021, 1, 4), "week") == "2021-W01"
+
+
+def test_capacity():
+    assert p.capacity(date(2024, 2, 1), "month") == 29
+    assert p.capacity(date(2023, 2, 1), "month") == 28
+    assert p.capacity(date.max, "month") == 31
+    assert p.capacity(date.max, "week") == 7
