@@ -41,3 +41,15 @@ def test_capacity():
     assert p.capacity(date(2023, 2, 1), "month") == 28
     assert p.capacity(date.max, "month") == 31
     assert p.capacity(date.max, "week") == 7
+
+
+def test_linear_percentile():
+    v = [D(5), D(2)]
+    assert p.quantile(v, D("0.25")) == D("2.75")
+    assert p.quantile(v, D(1)) == 5
+    assert p.quantile(v[:1], D("0.5")) == 5
+    assert v == [5, 2]
+    with pytest.raises(ValueError):
+        p.quantile([], D(1))
+    with pytest.raises(ValueError):
+        p.quantile(v, D("1.01"))
