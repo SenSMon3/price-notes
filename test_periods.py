@@ -66,3 +66,10 @@ def test_empty_week():
     values = rows(1, *([None] * 14), 2)
     assert [x["period"] for x in p.rollup(values, "week")] == ["2024-W09", "2024-W11"]
     assert p.rollup([], "week") == []
+
+
+def test_window():
+    seq = rows(10, None, 30, 40, None, None, 70)
+    for days in (1, 2, 4, 30):
+        for d, price, prior in p.history(seq, days):
+            assert prior == [v for when, v in seq if 0 < (d - when).days <= days]
