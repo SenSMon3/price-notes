@@ -79,3 +79,9 @@ def test_flat_history():
     assert p.deviation(D(5), [D(5)] * 3, 4) is None
     drop = p.deviation(D(4), [D(5)] * 3, 4)
     assert drop["mad"] == "0" and drop["direction"] == "down"
+
+
+def test_jump_boundary():
+    prior = [D(1), D(2), D(3)]
+    assert p.deviation(D(6), prior, 4) is None
+    assert p.deviation(D(7), prior, 4)["direction"] == "up"
