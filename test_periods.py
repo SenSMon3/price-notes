@@ -73,3 +73,9 @@ def test_window():
     for days in (1, 2, 4, 30):
         for d, price, prior in p.history(seq, days):
             assert prior == [v for when, v in seq if 0 < (d - when).days <= days]
+
+
+def test_flat_history():
+    assert p.deviation(D(5), [D(5)] * 3, 4) is None
+    drop = p.deviation(D(4), [D(5)] * 3, 4)
+    assert drop["mad"] == "0" and drop["direction"] == "down"
