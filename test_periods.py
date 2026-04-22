@@ -85,3 +85,10 @@ def test_jump_boundary():
     prior = [D(1), D(2), D(3)]
     assert p.deviation(D(6), prior, 4) is None
     assert p.deviation(D(7), prior, 4)["direction"] == "up"
+
+
+def test_sparse_history():
+    v = rows(1, None, 1, None, 3)
+    assert p.jumps(v, 4, 3) == []
+    assert p.jumps(v, 4, 2)[0]["observations"] == 2
+    assert p.jumps(v, 3, 2) == []
