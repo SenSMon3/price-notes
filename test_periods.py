@@ -92,3 +92,9 @@ def test_sparse_history():
     assert p.jumps(v, 4, 3) == []
     assert p.jumps(v, 4, 2)[0]["observations"] == 2
     assert p.jumps(v, 3, 2) == []
+
+
+def test_bad_limits():
+    for days, minimum, factor in ((5, 8, 2), (367, 4, 2), (2, 1, 3), (5, 5, 0)):
+        with pytest.raises(ValueError):
+            p.jumps([], days, minimum, factor)
