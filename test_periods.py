@@ -98,3 +98,10 @@ def test_bad_limits():
     for days, minimum, factor in ((5, 8, 2), (367, 4, 2), (2, 1, 3), (5, 5, 0)):
         with pytest.raises(ValueError):
             p.jumps([], days, minimum, factor)
+
+
+def test_plateaus():
+    data = rows(2, 2, None, 2, 2, 2, 4, 4, 4)
+    blocks = p.plateaus(data)
+    assert [(x["days"], x["value"]) for x in blocks] == [(3, "2"), (3, "4")]
+    assert blocks[0]["from"] == "2024-02-29"
