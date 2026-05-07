@@ -105,3 +105,12 @@ def test_plateaus():
     blocks = p.plateaus(data)
     assert [(x["days"], x["value"]) for x in blocks] == [(3, "2"), (3, "4")]
     assert blocks[0]["from"] == "2024-02-29"
+
+
+def test_cli(capsys):
+    p.main([str(SAMPLE), "--unit", "month", "--start", "2026-04-01"])
+    r = json.loads(capsys.readouterr().out)
+    assert r["issues"] == 3 and len(r["items"]) == 4
+    for item in r["items"].values():
+        assert len(item["periods"]) == 1
+        assert item["periods"][0]["days"] == 29
