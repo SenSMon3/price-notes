@@ -1,0 +1,545 @@
+{
+  "issues": 3,
+  "items": {
+    "夜航灯塔": {
+      "periods": [
+        {
+          "period": "2026-03",
+          "days": 31,
+          "capacity": 31,
+          "first": "140.99",
+          "last": "131.6",
+          "low": "123.62",
+          "q1": "129.605",
+          "median": "134.32",
+          "q3": "142.39",
+          "high": "147.48"
+        },
+        {
+          "period": "2026-04",
+          "days": 29,
+          "capacity": 30,
+          "first": "130.82",
+          "last": "115.72",
+          "low": "115.3",
+          "q1": "117.9",
+          "median": "119.97",
+          "q3": "130.79",
+          "high": "134.99"
+        }
+      ],
+      "jumps": [
+        {
+          "day": "2026-03-15",
+          "observations": 7,
+          "value": "136.74",
+          "median": "141.14",
+          "mad": "0.69",
+          "direction": "down"
+        },
+        {
+          "day": "2026-03-16",
+          "observations": 7,
+          "value": "134.32",
+          "median": "141.09",
+          "mad": "0.64",
+          "direction": "down"
+        },
+        {
+          "day": "2026-03-17",
+          "observations": 7,
+          "value": "133.57",
+          "median": "140.45",
+          "mad": "0.87",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-04",
+          "observations": 7,
+          "value": "134.19",
+          "median": "131.15",
+          "mad": "0.36",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-05",
+          "observations": 7,
+          "value": "134.99",
+          "median": "131.51",
+          "mad": "0.72",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-06",
+          "observations": 7,
+          "value": "134.54",
+          "median": "131.51",
+          "mad": "0.72",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-09",
+          "observations": 7,
+          "value": "128.09",
+          "median": "134.19",
+          "mad": "0.8",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-10",
+          "observations": 7,
+          "value": "125.06",
+          "median": "134.19",
+          "mad": "0.8",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-11",
+          "observations": 7,
+          "value": "123.55",
+          "median": "134.19",
+          "mad": "0.8",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-20",
+          "observations": 7,
+          "value": "116.63",
+          "median": "118.3",
+          "mad": "0.4",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-27",
+          "observations": 7,
+          "value": "120.73",
+          "median": "116.63",
+          "mad": "0.62",
+          "direction": "up"
+        }
+      ],
+      "plateaus": []
+    },
+    "星尘航线": {
+      "periods": [
+        {
+          "period": "2026-03",
+          "days": 31,
+          "capacity": 31,
+          "first": "104.41",
+          "last": "114.08",
+          "low": "95.05",
+          "q1": "101.035",
+          "median": "106.05",
+          "q3": "113.415",
+          "high": "119.76"
+        },
+        {
+          "period": "2026-04",
+          "days": 29,
+          "capacity": 30,
+          "first": "112.23",
+          "last": "132.94",
+          "low": "112.23",
+          "q1": "113.46",
+          "median": "121.72",
+          "q3": "130.34",
+          "high": "133.51"
+        }
+      ],
+      "jumps": [
+        {
+          "day": "2026-03-05",
+          "observations": 4,
+          "value": "101.11",
+          "median": "105.555",
+          "mad": "0.655",
+          "direction": "down"
+        },
+        {
+          "day": "2026-03-06",
+          "observations": 5,
+          "value": "100.96",
+          "median": "105.06",
+          "mad": "0.99",
+          "direction": "down"
+        },
+        {
+          "day": "2026-03-23",
+          "observations": 7,
+          "value": "112.75",
+          "median": "107.36",
+          "mad": "1.24",
+          "direction": "up"
+        },
+        {
+          "day": "2026-03-24",
+          "observations": 7,
+          "value": "116.49",
+          "median": "108.12",
+          "mad": "1.49",
+          "direction": "up"
+        },
+        {
+          "day": "2026-03-25",
+          "observations": 7,
+          "value": "119.48",
+          "median": "108.6",
+          "mad": "1.58",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-07",
+          "observations": 7,
+          "value": "115.89",
+          "median": "112.55",
+          "mad": "0.32",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-08",
+          "observations": 7,
+          "value": "115.8",
+          "median": "112.55",
+          "mad": "0.32",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-14",
+          "observations": 7,
+          "value": "115.53",
+          "median": "113.75",
+          "mad": "0.42",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-15",
+          "observations": 7,
+          "value": "121.72",
+          "median": "113.75",
+          "mad": "0.42",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-16",
+          "observations": 7,
+          "value": "124.26",
+          "median": "113.75",
+          "mad": "0.42",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-17",
+          "observations": 7,
+          "value": "127.12",
+          "median": "114.17",
+          "mad": "1.36",
+          "direction": "up"
+        }
+      ],
+      "plateaus": []
+    },
+    "琥珀镜片": {
+      "periods": [
+        {
+          "period": "2026-03",
+          "days": 31,
+          "capacity": 31,
+          "first": "77.17",
+          "last": "82.14",
+          "low": "77.04",
+          "q1": "80.565",
+          "median": "84.72",
+          "q3": "89.01",
+          "high": "93.96"
+        },
+        {
+          "period": "2026-04",
+          "days": 29,
+          "capacity": 30,
+          "first": "78.22",
+          "last": "89.93",
+          "low": "78.22",
+          "q1": "85.54",
+          "median": "91.35",
+          "q3": "93.55",
+          "high": "96.01"
+        }
+      ],
+      "jumps": [
+        {
+          "day": "2026-03-10",
+          "observations": 7,
+          "value": "82.49",
+          "median": "78.49",
+          "mad": "0.42",
+          "direction": "up"
+        },
+        {
+          "day": "2026-03-11",
+          "observations": 7,
+          "value": "84.09",
+          "median": "78.49",
+          "mad": "0.42",
+          "direction": "up"
+        },
+        {
+          "day": "2026-03-12",
+          "observations": 7,
+          "value": "84.72",
+          "median": "78.91",
+          "mad": "1.15",
+          "direction": "up"
+        },
+        {
+          "day": "2026-03-13",
+          "observations": 7,
+          "value": "87.91",
+          "median": "78.91",
+          "mad": "1.87",
+          "direction": "up"
+        },
+        {
+          "day": "2026-03-26",
+          "observations": 7,
+          "value": "85.71",
+          "median": "89.01",
+          "mad": "0.66",
+          "direction": "down"
+        },
+        {
+          "day": "2026-03-27",
+          "observations": 7,
+          "value": "85.55",
+          "median": "89.01",
+          "mad": "0.66",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-05",
+          "observations": 7,
+          "value": "87.39",
+          "median": "81.94",
+          "mad": "0.99",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-06",
+          "observations": 7,
+          "value": "90.57",
+          "median": "81.94",
+          "mad": "1.05",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-14",
+          "observations": 7,
+          "value": "96.01",
+          "median": "92.44",
+          "mad": "0.3",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-15",
+          "observations": 7,
+          "value": "95.06",
+          "median": "92.48",
+          "mad": "0.4",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-21",
+          "observations": 7,
+          "value": "91.35",
+          "median": "94.85",
+          "mad": "0.22",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-22",
+          "observations": 7,
+          "value": "88.39",
+          "median": "94.68",
+          "mad": "0.38",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-23",
+          "observations": 7,
+          "value": "86.47",
+          "median": "94.63",
+          "mad": "0.78",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-24",
+          "observations": 7,
+          "value": "84.84",
+          "median": "93.55",
+          "mad": "1.86",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-29",
+          "observations": 7,
+          "value": "89.93",
+          "median": "85.54",
+          "mad": "0.93",
+          "direction": "up"
+        }
+      ],
+      "plateaus": []
+    },
+    "雾岛信标": {
+      "periods": [
+        {
+          "period": "2026-03",
+          "days": 31,
+          "capacity": 31,
+          "first": "122.18",
+          "last": "115.26",
+          "low": "107.66",
+          "q1": "112.815",
+          "median": "120.32",
+          "q3": "123.44",
+          "high": "126"
+        },
+        {
+          "period": "2026-04",
+          "days": 29,
+          "capacity": 30,
+          "first": "116.14",
+          "last": "108.42",
+          "low": "100.14",
+          "q1": "103.68",
+          "median": "106.14",
+          "q3": "115.53",
+          "high": "119.14"
+        }
+      ],
+      "jumps": [
+        {
+          "day": "2026-03-12",
+          "observations": 7,
+          "value": "121.87",
+          "median": "125.5",
+          "mad": "0.5",
+          "direction": "down"
+        },
+        {
+          "day": "2026-03-17",
+          "observations": 7,
+          "value": "116.5",
+          "median": "121.87",
+          "mad": "1.03",
+          "direction": "down"
+        },
+        {
+          "day": "2026-03-18",
+          "observations": 7,
+          "value": "114.69",
+          "median": "121.35",
+          "mad": "1.03",
+          "direction": "down"
+        },
+        {
+          "day": "2026-03-19",
+          "observations": 7,
+          "value": "111.1",
+          "median": "121.12",
+          "mad": "0.8",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-04",
+          "observations": 7,
+          "value": "118.29",
+          "median": "115.26",
+          "mad": "0.56",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-05",
+          "observations": 7,
+          "value": "119.08",
+          "median": "115.53",
+          "mad": "0.61",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-06",
+          "observations": 7,
+          "value": "118.64",
+          "median": "115.9",
+          "mad": "0.64",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-09",
+          "observations": 7,
+          "value": "113.62",
+          "median": "118.29",
+          "mad": "0.85",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-10",
+          "observations": 7,
+          "value": "111.83",
+          "median": "118.29",
+          "mad": "0.85",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-11",
+          "observations": 7,
+          "value": "112.14",
+          "median": "118.29",
+          "mad": "0.85",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-19",
+          "observations": 7,
+          "value": "102.41",
+          "median": "105.35",
+          "mad": "0.62",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-20",
+          "observations": 7,
+          "value": "100.97",
+          "median": "105.19",
+          "mad": "0.78",
+          "direction": "down"
+        },
+        {
+          "day": "2026-04-26",
+          "observations": 7,
+          "value": "105.41",
+          "median": "100.97",
+          "mad": "0.57",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-27",
+          "observations": 7,
+          "value": "108.02",
+          "median": "100.97",
+          "mad": "0.57",
+          "direction": "up"
+        },
+        {
+          "day": "2026-04-28",
+          "observations": 7,
+          "value": "109.8",
+          "median": "101.54",
+          "mad": "0.87",
+          "direction": "up"
+        }
+      ],
+      "plateaus": []
+    }
+  }
+}
