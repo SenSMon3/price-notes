@@ -1,10 +1,12 @@
 # Price Notes
 
-Import daily quotes from CSV or JSON, keep them in SQLite and open the history in a browser.
+Price Notes tracks prices by item and date in SQLite. Import CSV or JSON files, set price alerts and open the chart as a local HTML file.
 
 ![A two-month price history for four sample items](docs/report.png)
 
-## Try it with sample data
+## Generate a sample report
+
+Use Python 3.11 or later. The sample runs in memory and leaves your database alone.
 
 ~~~sh
 python -m pip install -r requirements.txt
@@ -13,7 +15,7 @@ python prices.py --sample
 
 Open `prices.html`. Click an item to isolate its curve and click it again to bring the others back. You can zoom to the last 7 or 30 days and overlay a seven-day moving average.
 
-The [sample CSV](examples/quotes.csv) has 243 rows. Two are invalid and one repeats a quote, leaving 240 records. The sample runs in memory and leaves your database alone.
+Of the 243 rows in the [sample CSV](examples/quotes.csv), two are invalid and one repeats a quote. The chart uses the remaining 240 records.
 
 ## Import a file
 
@@ -29,7 +31,7 @@ date,item,price
 python prices.py april.csv --below "Desk lamp=120"
 ~~~
 
-The threshold is inclusive and checked each time you run the command. Run `python prices.py` again without a file to rebuild the report from `quotes.sqlite`. To keep a second history, pass `--db other.sqlite --out other.html`.
+This import flags the latest lamp price, 115.72. Supply `--below` on each run to check the latest quote against an inclusive threshold. Run `python prices.py` again without a file to rebuild the report from `quotes.sqlite`. To keep a second history, pass `--db other.sqlite --out other.html`.
 
 For each item and date, the last valid quote wins. Gaps stay blank. The moving average uses the observations available within seven calendar days. The HTML contains the full price history.
 
@@ -47,4 +49,4 @@ The checker expects `YYYY-MM-DD` and positive prices with up to 15 integer digit
 
 The [monthly report](examples/monthly.json) stops on April 29. Use `--unit week` for Monday through Sunday, or `--start` and `--end` to narrow the range. By default, `jumps` flags values more than four median absolute deviations from the previous seven days' median. It needs at least four observations. When the deviation is zero, any change stands out.
 
-Requires Python 3.11+. Install pytest and run `python -m pytest -q` for the test suite.
+Install pytest and run `python -m pytest -q` for the test suite.
